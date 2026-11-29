@@ -1,0 +1,16 @@
+# Terraform
+**/.terraform/*
+*.tfstate
+*.tfstate.*
+*.tfplan
+crash.log
+crash.*.log
+
+# Sensitive configuration
+*.tfvars
+*.tfvars.json
+
+# Local files
+.DS_Store
+.vscode/
+.env
