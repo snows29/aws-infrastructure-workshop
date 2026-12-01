@@ -1,0 +1,2 @@
+aws_profile = "your-profile-name"
+environment = "dev"
