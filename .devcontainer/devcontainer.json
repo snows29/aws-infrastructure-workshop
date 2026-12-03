@@ -31,5 +31,8 @@
       }
     }
   },
-  "remoteUser": "vscode"
+  "remoteUser": "vscode",
+  "postCreateCommand": {
+    "ssm-plugin": "bash .devcontainer/install-session-manager-plugin.sh"
+  }
 }
