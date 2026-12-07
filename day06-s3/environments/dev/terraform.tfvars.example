@@ -1,0 +1,9 @@
+aws_profile = "your-profile-name"
+
+# #7追加検証用
+# public_access_block = {
+#   block_public_acls       = true
+#   block_public_policy     = false
+#   ignore_public_acls      = true
+#   restrict_public_buckets = true
+# }
