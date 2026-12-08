@@ -1,0 +1,6 @@
+aws_profile = "your-profile-name"
+
+# 追加検証用（必要なときだけ値を変えて plan / apply する）
+# grant_kms_access = false
+# deny_test_role   = true
+# sse_algorithm    = "AES256"
