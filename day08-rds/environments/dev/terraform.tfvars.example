@@ -1,0 +1,10 @@
+aws_profile = "your-profile-name"
+
+# 追加検証用（必要なときだけ値を変えて plan / apply する）
+# enable_rds_ingress = false
+# enable_ec2_egress  = false
+# db_parameters = [
+#   { name = "log_min_duration_statement", value = "500", apply_method = "immediate" },
+#   { name = "max_connections", value = "50", apply_method = "pending-reboot" },
+# ]
+# db_instance_class = "db.t4g.small"
