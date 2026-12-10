@@ -1,0 +1,12 @@
+aws_profile = "your-profile-name"
+
+# 通知先のメールアドレス（実際のアドレスに置き換える）
+notification_emails = {
+  primary = "you@example.com"
+}
+
+# 追加検証用（必要なときだけ値を変えて plan / apply する）
+# alarm_threshold           = 5
+# alarm_evaluation_periods  = 2
+# alarm_datapoints_to_alarm = 2
+# alarm_actions_enabled     = false
