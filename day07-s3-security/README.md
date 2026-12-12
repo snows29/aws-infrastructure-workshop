@@ -1,4 +1,5 @@
 動作検証用にS3、KMSを作成する。また、検証用の補助リソースとして、IAMロールを1つ作る。
+
 ※ `modules/s3-bucket` は Day 6 から複製して拡張している。Lifecycle は作成しない（`enable_lifecycle = false`）。Versioning と Public Access Block は Day 6 の既定値を引き継ぐ。
 
 # 環境構築
@@ -135,7 +136,7 @@ aws s3api list-buckets --query "Buckets[?starts_with(Name,'rehab-day07')].Name"
 aws iam list-roles --query "Roles[?starts_with(RoleName,'rehab-day07')].RoleName"
 ```
 
-#4（IAMポリシー）と#5（バケットポリシー）は、変更が反映されるまで数秒かかることがある。期待どおりにならない場合は、少し待って再実行すること。
+- #4（IAMポリシー）と#5（バケットポリシー）は、変更が反映されるまで数秒かかることがある。期待どおりにならない場合は、少し待って再実行すること。
 
 # 環境削除
 

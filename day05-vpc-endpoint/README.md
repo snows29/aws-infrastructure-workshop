@@ -1,4 +1,5 @@
 動作検証用にEC2, VPC, VPC Endpointを作成する
+
 ※VPCとEC2のモジュールはDay4の modules/vpc, modules/ec2 を流用
 
 # 環境構築

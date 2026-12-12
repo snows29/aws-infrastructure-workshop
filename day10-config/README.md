@@ -1,4 +1,5 @@
 動作検証用にAWS Config、S3（配信先バケット、検出対象バケット）、IAMロールを作成する。
+
 ※S3のモジュールはDay7の modules/s3-bucket を流用。
 
 # 環境構築
@@ -123,9 +124,9 @@ aws iam list-roles --query "Roles[?starts_with(RoleName,'rehab-day10')].RoleName
 aws s3api list-buckets --query "Buckets[?starts_with(Name,'rehab-day10')].Name"
 ```
 
-2〜3分の待ち時間が、複数回ある。
-#4の `terraform plan` は、手動変更の直後に実行する。
-`apply` の直後は、IAMロールの反映待ちで、Recorder の作成が一時的に失敗する場合がある。その場合は、数十秒空けて再実行すること。
+- 2〜3分の待ち時間が、複数回ある。
+- #4の `terraform plan` は、手動変更の直後に実行する。
+- `apply` の直後は、IAMロールの反映待ちで、Recorder の作成が一時的に失敗する場合がある。その場合は、数十秒空けて再実行すること。
 
 # 環境削除
 

@@ -158,8 +158,8 @@ terraform state list
 aws s3api list-buckets --query "Buckets[?starts_with(Name,'rehab-day06')].Name"
 ```
 
-#7は、バケットポリシーが残ったまま終わらないよう、(d)の後始末と tfvars の復元を確認してから次に進むこと。
-#2〜#8で使う `/tmp` 配下のファイルは、リポジトリ外のため、Git管理には影響しない。
+- #7は、バケットポリシーが残ったまま終わらないよう、(d)の後始末と tfvars の復元を確認してから次に進むこと。
+- #2〜#8で使う `/tmp` 配下のファイルは、リポジトリ外のため、Git管理には影響しない。
 
 # 環境削除
 

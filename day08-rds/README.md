@@ -1,4 +1,5 @@
 動作検証用にVPC、EC2、RDSを作成する。
+
 ※VPCとEC2のモジュールはDay5の modules/vpc, modules/ec2 を流用
 
 # 環境構築
@@ -174,9 +175,9 @@ aws ec2 describe-volumes --filters "Name=status,Values=available" --query 'Volum
 aws ec2 describe-addresses --query 'Addresses[].AllocationId'
 ```
 
-#3のクライアントのパッケージ名は、`dnf search` で確認した名前に置き換えること。
-#4と#6は、`apply` してもRDSの作り直しは発生しない。Security Groupの変更は、数秒で反映される。
-#6(b)の `reboot-db-instance` は、数分かかる。
+- #3のクライアントのパッケージ名は、`dnf search` で確認した名前に置き換えること。
+- #4と#6は、`apply` してもRDSの作り直しは発生しない。Security Groupの変更は、数秒で反映される。
+- #6(b)の `reboot-db-instance` は、数分かかる。
 
 # 環境削除
 

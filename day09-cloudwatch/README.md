@@ -149,8 +149,8 @@ aws sns list-topics --query "Topics[?contains(TopicArn,'rehab-day09')].TopicArn"
 aws sns list-subscriptions --query "Subscriptions[?contains(TopicArn,'rehab-day09')].SubscriptionArn"
 ```
 
-#2〜#5は、アラームの評価に、数分かかる。
-#4(a)の `put_logs 3` で `OK` のまま、`put_logs 6` で `ALARM` になるかは、送信した1期間の中で、イベントが集計されるかどうかに依存する。分をまたぐと、結果が変わる可能性がある。
+- #2〜#5は、アラームの評価に、数分かかる。
+- #4(a)の `put_logs 3` で `OK` のまま、`put_logs 6` で `ALARM` になるかは、送信した1期間の中で、イベントが集計されるかどうかに依存する。分をまたぐと、結果が変わる可能性がある。
 
 # 環境削除
 

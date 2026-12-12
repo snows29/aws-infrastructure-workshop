@@ -1,4 +1,5 @@
 動作検証用にEC2, VPCを作成する
+
 ※VPCモジュールはDay3の modules/vpc を流用
 
 # 環境構築
