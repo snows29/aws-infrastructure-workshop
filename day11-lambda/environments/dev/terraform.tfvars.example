@@ -1,0 +1,7 @@
+aws_profile = "your-profile-name"
+
+# 追加検証用（必要な検証の手順で追記する）
+# timeout                   = 3
+# memory_size               = 256
+# greeting                  = "hello from tfvars"
+# enable_s3_list_permission = true
