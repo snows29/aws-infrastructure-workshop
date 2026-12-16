@@ -1,0 +1,7 @@
+aws_profile = "your-profile-name"
+
+# 追加検証用（必要な検証の手順で追記する）
+# trigger_enabled               = false
+# fail_enabled                  = false
+# grant_sqs_permission          = false
+# dlq_message_retention_seconds = 3600
