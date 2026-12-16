@@ -113,18 +113,6 @@ terraform apply day13.tfplan
 wait_esm Enabled
 ```
 
-(c) では、最初の `receive-message` で受信回数が `2` になっている。その後の `--visibility-timeout 0` の受信は、受信回数が `3` になる点に注意すること。観察する値は、最初の受信の値である。
-
-最初の受信の値を確認したい場合は、`RH=` の行を次のように置き換えること。
-
-```bash
-# (c) 受信回数を同時に確認する場合
-aws sqs receive-message --queue-url "$QUEUE_URL" --attribute-names All \
-  --wait-time-seconds 10 \
-  --query 'Messages[0].[MessageId,Attributes.ApproximateReceiveCount,ReceiptHandle]' --output text
-# 出力の3列目が ReceiptHandle。次の delete-message に手で貼り付ける
-```
-
 ```bash
 # #4検証（意図的な失敗とDLQへの移動）
 MSG_ID=$(aws sqs send-message --queue-url "$QUEUE_URL" \
