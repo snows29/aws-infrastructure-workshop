@@ -1,0 +1,88 @@
+{
+  "Comment": "Day14: JSONataによるLambda呼び出し・Choice・Retry・Catchの検証用ワークフロー",
+  "QueryLanguage": "JSONata",
+  "StartAt": "Prepare",
+  "States": {
+    "Prepare": {
+      "Type": "Pass",
+      "Comment": "action未指定ならokを補い、変数actionに保持する。実行名もLambdaへ渡す",
+      "Assign": {
+        "action": "{% $exists($states.input.action) ? $states.input.action : 'ok' %}"
+      },
+      "Output": "{% $merge([$states.input, {'action': $exists($states.input.action) ? $states.input.action : 'ok', 'execution': $states.context.Execution.Name}]) %}",
+      "Next": "InvokeWorker"
+    },
+    "InvokeWorker": {
+      "Type": "Task",
+      "Resource": "arn:aws:states:::lambda:invoke",
+      "Arguments": {
+        "FunctionName": "${worker_function_arn}",
+        "Payload": "{% $states.input %}"
+      },
+      "TimeoutSeconds": ${task_timeout_seconds},
+      "Retry": [
+        {
+          "ErrorEquals": [
+            "TransientError",
+            "Lambda.ServiceException",
+            "Lambda.AWSLambdaException",
+            "Lambda.SdkClientException",
+            "Lambda.TooManyRequestsException"
+          ],
+          "IntervalSeconds": ${retry_interval_seconds},
+          "MaxAttempts": ${retry_max_attempts},
+          "BackoffRate": ${retry_backoff_rate}
+        }
+      ],
+      "Catch": [
+        {
+          "ErrorEquals": ["States.ALL"],
+          "Output": "{% $states.errorOutput %}",
+          "Next": "HandleFailure"
+        }
+      ],
+      "Output": "{% $states.result.Payload %}",
+      "Next": "CheckResult"
+    },
+    "CheckResult": {
+      "Type": "Choice",
+      "Choices": [
+        {
+          "Condition": "{% $states.input.status = 'ok' %}",
+          "Next": "Succeeded"
+        },
+        {
+          "Condition": "{% $states.input.status = 'skipped' %}",
+          "Next": "Skipped"
+        }
+      ],
+      "Default": "UnexpectedResult"
+    },
+    "Succeeded": {
+      "Type": "Succeed"
+    },
+    "Skipped": {
+      "Type": "Pass",
+      "End": true
+    },
+    "UnexpectedResult": {
+      "Type": "Fail",
+      "Error": "UnexpectedResult",
+      "Cause": "{% 'unexpected status: ' & $string($states.input.status) %}"
+    },
+    "HandleFailure": {
+      "Type": "Pass",
+      "Output": {
+        "failedAction": "{% $action %}",
+        "error": "{% $exists($states.input.Error) ? $states.input.Error : 'Unknown' %}",
+        "cause": "{% $exists($states.input.Cause) ? $states.input.Cause : '' %}"
+      },
+      "Next": "Failed"
+    },
+    "Failed": {
+      "Type": "Fail",
+      "Error": "ProcessingFailed",
+      "Cause": "{% 'action=' & $states.input.failedAction & ' error=' & $states.input.error %}"
+    }
+  }
+}

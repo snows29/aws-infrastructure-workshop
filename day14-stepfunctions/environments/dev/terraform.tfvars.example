@@ -1,0 +1,4 @@
+aws_profile = "your-profile-name"
+
+# 追加検証用（必要な検証の手順で追記する）
+# retry_max_attempts = 1
