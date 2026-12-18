@@ -1,0 +1,5 @@
+aws_profile = "your-profile-name"
+
+# 追加検証用（必要な検証の手順で追記する）
+# schedule_state       = "DISABLED"
+# duplicate_as_success = false
