@@ -1,0 +1,8 @@
+aws_profile = "your-profile-name"
+
+# ALBへの接続を許可する自分のグローバルIP（curl -s https://checkip.amazonaws.com で確認し、/32 を付ける）
+allowed_ingress_cidrs = ["203.0.113.10/32"]
+
+# --- 追加検証用（検証時にコメントを外す） ---
+# min_size      = 2
+# instance_type = "t3.small"
