@@ -1,0 +1,4 @@
+aws_profile = "your-profile-name"
+
+# --- 追加検証用（検証時にコメントを外す） ---
+# iam_policy_actions = ["s3:GetObject", "s3:ListBucket", "s3:GetObjectVersion"]
